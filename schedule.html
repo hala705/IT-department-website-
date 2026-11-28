@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الجداول | برنامج تقنية المعلومات – جامعة المنيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="nav-brand" aria-label="الصفحة الرئيسية">
+        <div class="nav-logos">
+          <span class="logo-circle"><img src="assets/images/university-logo.jpeg" alt="شعار جامعة المنيا"></span>
+          <span class="logo-circle"><img src="assets/images/faculty-logo.jpeg" alt="شعار كلية العلوم"></span>
+          <span class="logo-circle"><img src="assets/images/department-logo.jpeg" alt="شعار برنامج تقنية المعلومات"></span>
+        </div>
+        <div class="brand-text">
+          <strong>برنامج تقنية المعلومات</strong>
+          <span>كلية العلوم – جامعة المنيا</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="index.html">الرئيسية</a>
+        <a href="doctors.html">هيئة التدريس</a>
+        <a href="courses.html">المقررات</a>
+        <a href="schedule.html">الجداول</a>
+        <a href="news.html">الأخبار</a>
+        <a href="about.html">عن البرنامج</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="darkModeToggle" aria-label="تبديل الوضع الداكن">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button type="button" class="hamburger" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>جداول المحاضرات وساعات المكتب</h1>
+        <p>جدول المحاضرات الأسبوعي وساعات تواجد أعضاء هيئة التدريس</p>
+      </div>
+    </section>
+
+    <!-- Lectures — level selector (1–4); Level 2 has day/time table -->
+    <section class="section">
+      <div class="container fade-in">
+        <div class="section-header">
+          <h2 class="section-title" id="scheduleTitle">جدول المحاضرات – المستوى الثاني</h2>
+          <p class="section-subtitle" id="scheduleSubtitle">الفصل الدراسي الأول — من الأحد إلى الخميس</p>
+        </div>
+
+        <div class="year-tabs" id="scheduleYearTabs">
+          <button type="button" class="tab-btn" data-year="1">المستوى الأول</button>
+          <button type="button" class="tab-btn active" data-year="2">المستوى الثاني</button>
+          <button type="button" class="tab-btn" data-year="3">المستوى الثالث</button>
+          <button type="button" class="tab-btn" data-year="4">المستوى الرابع</button>
+        </div>
+
+        <!-- Existing PDF button kept; file not yet in assets (reported in summary) -->
+        <div class="schedule-actions">
+          <a class="btn btn-primary" href="assets/schedule-level2.pdf" target="_blank" rel="noopener">
+            <i class="fa-solid fa-file-pdf"></i>
+            تحميل الجدول الكامل PDF
+          </a>
+        </div>
+
+        <div class="info-note" id="scheduleLabNote">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <p>مجموعات العملي مرقمة من 1 إلى 7، وتُعقد في Lab 1 / Lab 2 / معمل 1 / معمل 2 / معمل 4.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead id="scheduleHead">
+              <tr>
+                <th>اليوم</th>
+                <th>الوقت</th>
+                <th>المقرر</th>
+                <th>المحاضر</th>
+                <th>القاعة</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Office hours: columns adapt when day/time/location are filled in data.js -->
+    <section class="section section-light" id="officeHoursWrap">
+      <div class="container fade-in">
+        <div class="section-header">
+          <h2 class="section-title">ساعات المكتب</h2>
+          <p class="section-subtitle">أعضاء هيئة التدريس — تُعرض المواعيد عند إضافتها في البيانات</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead id="officeHoursHead">
+              <tr>
+                <th>عضو هيئة التدريس</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="officeHoursBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand footer-col">
+        <div class="nav-logos">
+          <span class="logo-circle"><img src="assets/images/university-logo.jpeg" alt="شعار جامعة المنيا"></span>
+          <span class="logo-circle"><img src="assets/images/faculty-logo.jpeg" alt="شعار كلية العلوم"></span>
+          <span class="logo-circle"><img src="assets/images/department-logo.jpeg" alt="شعار برنامج تقنية المعلومات"></span>
+        </div>
+        <p>
+          برنامج تقنية المعلومات بكلية العلوم – جامعة المنيا يقدّم تعليماً أكاديمياً
+          متميزاً بعبء دراسي 132 ساعة معتمدة منذ العام الجامعي 2017/2018.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <a href="index.html">الرئيسية</a>
+        <a href="doctors.html">هيئة التدريس</a>
+        <a href="courses.html">المقررات</a>
+        <a href="schedule.html">الجداول</a>
+        <a href="news.html">الأخبار</a>
+        <a href="about.html">عن البرنامج</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> كلية العلوم – جامعة المنيا، المنيا، مصر</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© 2026 برنامج تقنية المعلومات – كلية العلوم – جامعة المنيا. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

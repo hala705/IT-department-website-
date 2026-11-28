@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية | برنامج تقنية المعلومات – كلية العلوم – جامعة المنيا</title>
+  <!-- Google Font: Cairo for Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome icons via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Shared site styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky navbar with the 3 logos + links -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="nav-brand" aria-label="الصفحة الرئيسية">
+        <div class="nav-logos">
+          <span class="logo-circle"><img src="assets/images/university-logo.jpeg" alt="شعار جامعة المنيا"></span>
+          <span class="logo-circle"><img src="assets/images/faculty-logo.jpeg" alt="شعار كلية العلوم"></span>
+          <span class="logo-circle"><img src="assets/images/department-logo.jpeg" alt="شعار برنامج تقنية المعلومات"></span>
+        </div>
+        <div class="brand-text">
+          <strong>برنامج تقنية المعلومات</strong>
+          <span>كلية العلوم – جامعة المنيا</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="index.html">الرئيسية</a>
+        <a href="doctors.html">هيئة التدريس</a>
+        <a href="courses.html">المقررات</a>
+        <a href="schedule.html">الجداول</a>
+        <a href="news.html">الأخبار</a>
+        <a href="about.html">عن البرنامج</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="darkModeToggle" aria-label="تبديل الوضع الداكن">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button type="button" class="hamburger" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: big title + CTAs + pure CSS tech background -->
+    <section class="home-hero">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          كلية العلوم – جامعة المنيا
+        </div>
+        <h1>برنامج تقنية المعلومات – كلية العلوم – جامعة المنيا</h1>
+        <p class="hero-text">
+          برنامج معتمد بقرار وزاري رقم 1381 بتاريخ 6/4/2017، بدأ الدراسة عام 2017/2018.
+          تعرّف على هيئة التدريس، المقررات، والجداول الدراسية.
+        </p>
+        <div class="hero-actions">
+          <a href="doctors.html" class="btn btn-primary">
+            <i class="fa-solid fa-users"></i>
+            تعرّف على هيئة التدريس
+          </a>
+          <a href="schedule.html" class="btn btn-outline">
+            <i class="fa-solid fa-calendar-days"></i>
+            جداول المحاضرات
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated counters (count up when scrolled into view) -->
+    <section class="section">
+      <div class="container">
+        <!-- Targets are filled by JS from data.js (doctors count + years since 2017) -->
+        <div class="counters fade-in" id="counters">
+          <div class="counter-card">
+            <i class="fa-solid fa-clock"></i>
+            <div class="counter-number" data-target="132" id="counterCredits">0</div>
+            <div class="counter-label">ساعة معتمدة</div>
+          </div>
+          <div class="counter-card">
+            <i class="fa-solid fa-landmark"></i>
+            <div class="counter-number" data-target="2017" id="counterFounded">0</div>
+            <div class="counter-label">سنة التأسيس</div>
+          </div>
+          <div class="counter-card">
+            <i class="fa-solid fa-award"></i>
+            <div class="counter-number" data-target="0" id="counterYears">0</div>
+            <div class="counter-label">عاماً منذ التأسيس</div>
+          </div>
+          <div class="counter-card">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <div class="counter-number" data-target="0" id="counterDoctors">0</div>
+            <div class="counter-label">عضو هيئة تدريس</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Short about teaser -->
+    <section class="section section-light">
+      <div class="container about-teaser fade-in">
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">عن البرنامج</h2>
+            <p class="section-subtitle">
+              الريادة الأكاديمية فى مجال تقنية المعلومات عن طريق تأهيل كوادر متخصصة
+              وتقديم بحوث علمية متميزة لخدمة المجتمع.
+            </p>
+          </div>
+          <p class="mb-text">
+            أُنشئ البرنامج بالقرار الوزاري رقم 1381 بتاريخ 6/4/2017، وبدأت الدراسة
+            في العام الجامعي 2017/2018 بعبء دراسي 132 ساعة معتمدة، تحت إشراف
+            منسق البرنامج أ.د.م. إيناس الجلداوي.
+          </p>
+          <a href="about.html" class="btn btn-blue">
+            اقرأ المزيد <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+        <div class="about-teaser-visual">
+          <div class="inner">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>تقنية المعلومات</h3>
+            <p>كلية العلوم – جامعة المنيا</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured faculty: first 4 doctors from data.js -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2 class="section-title">أبرز أعضاء هيئة التدريس</h2>
+          <p class="section-subtitle">تعرّف على بعض أساتذة البرنامج</p>
+        </div>
+        <div class="cards-grid fade-in" id="featuredDoctors"></div>
+        <div class="text-center mt-2">
+          <a href="doctors.html" class="btn btn-primary">عرض الكل</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest news + tuition (from data.js) -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2 class="section-title">آخر الأخبار</h2>
+          <p class="section-subtitle">مستجدات وإعلانات البرنامج</p>
+        </div>
+        <div id="homeTuition" class="tuition-wrap fade-in"></div>
+        <div class="news-grid fade-in" id="latestNews"></div>
+        <div class="text-center mt-2">
+          <a href="news.html" class="btn btn-blue">كل الأخبار</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with logos, links, contact -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand footer-col">
+        <div class="nav-logos">
+          <span class="logo-circle"><img src="assets/images/university-logo.jpeg" alt="شعار جامعة المنيا"></span>
+          <span class="logo-circle"><img src="assets/images/faculty-logo.jpeg" alt="شعار كلية العلوم"></span>
+          <span class="logo-circle"><img src="assets/images/department-logo.jpeg" alt="شعار برنامج تقنية المعلومات"></span>
+        </div>
+        <p>
+          برنامج تقنية المعلومات بكلية العلوم – جامعة المنيا يقدّم تعليماً أكاديمياً
+          متميزاً بعبء دراسي 132 ساعة معتمدة منذ العام الجامعي 2017/2018.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <a href="index.html">الرئيسية</a>
+        <a href="doctors.html">هيئة التدريس</a>
+        <a href="courses.html">المقررات</a>
+        <a href="schedule.html">الجداول</a>
+        <a href="news.html">الأخبار</a>
+        <a href="about.html">عن البرنامج</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> كلية العلوم – جامعة المنيا، المنيا، مصر</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        © 2026 برنامج تقنية المعلومات – كلية العلوم – جامعة المنيا. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
